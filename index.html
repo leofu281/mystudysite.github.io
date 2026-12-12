@@ -2,18 +2,798 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <link rel="stylesheet" href="style.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的个人网站</title>
-</head>
-<body>
-    <h1>欢迎来到我的个人网站</h1>
-    <p>这里是我的文件库和互动工具中心。</p>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub | 课程学习中心</title>
 
-    <button onclick="alert('欢迎访问我的网站！')">
-        点击互动
-    </button>
-    <script src="script.js"></script>
+<style>
+/* ==================== CSS：网站外观设计 ==================== */
+
+:root {
+    --navy: #162d43;
+    --ink: #172c3e;
+    --muted: #637588;
+    --line: #dce4eb;
+    --bg: #f4f7fa;
+    --accent: #087d82;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--bg);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+button, input {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #19a4ad;
+    outline-offset: 3px;
+}
+
+/* 顶部导航栏 */
+
+header {
+    height: 72px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 max(24px, calc((100vw - 1200px) / 2));
+    gap: 14px;
+}
+
+.logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #2ca9a4;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.tagline {
+    font-size: 13px;
+    color: #b9ccd8;
+    margin-left: 12px;
+}
+
+.home-link {
+    margin-left: auto;
+    text-decoration: none;
+    font-size: 14px;
+    color: #e3eff5;
+}
+
+/* 网站主体 */
+
+.shell {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 24px 64px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin: 0 0 8px;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -1px;
+    margin: 0 0 10px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+p {
+    line-height: 1.65;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.intro {
+    margin: 0 0 30px;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 0 0 16px;
+}
+
+/* 搜索栏 */
+
+.search {
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: white;
+    min-width: 230px;
+    max-width: 100%;
+}
+
+/* 主页课程卡片排列 */
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+}
+
+.course {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 4px 14px #16324a08;
+    transition: transform 0.18s, box-shadow 0.18s;
+    min-height: 230px;
+}
+
+.course:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px #16324a17;
+}
+
+.course-banner {
+    min-height: 96px;
+    padding: 20px 22px;
+    color: white;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.course-banner strong {
+    font-size: 24px;
+    letter-spacing: -0.4px;
+}
+
+.course-banner span {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.course-content {
+    padding: 20px 22px;
+    flex: 1;
+}
+
+.course-content h2 {
+    margin-bottom: 10px;
+}
+
+.meta {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.course-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* 课程详情页面 */
+
+.back {
+    display: inline-flex;
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 650;
+    margin: 0 0 20px;
+}
+
+.hero {
+    border-radius: 18px;
+    padding: 28px 30px;
+    color: white;
+    margin: 0 0 24px;
+}
+
+.hero p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+}
+
+/* 左侧课程导航栏 */
+
+.sidebar, .panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.sidebar {
+    align-self: start;
+    padding: 12px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 3px 0;
+}
+
+.sidebar a:hover {
+    background: #eef7f7;
+}
+
+.sidebar a.active {
+    background: #e0f3f1;
+    color: #08666b;
+}
+
+/* 右侧课程内容区域 */
+
+.panel {
+    min-height: 290px;
+    padding: 26px;
+}
+
+.panel h2 {
+    font-size: 23px;
+}
+
+.empty {
+    padding: 36px 12px;
+    text-align: center;
+    border: 1px dashed #c8d7df;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.empty-symbol {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #e9f3f4;
+    color: var(--accent);
+    font-size: 25px;
+    margin: 0 auto 12px;
+}
+
+.empty h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.empty p {
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+/* 课程概览中的快捷入口 */
+
+.quick {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.quick a {
+    border: 1px solid var(--line);
+    padding: 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.quick a:hover {
+    background: #eaf7f6;
+}
+
+.quick small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+/* 文件及练习题列表 */
+
+.item {
+    display: block;
+    border: 1px solid var(--line);
+    padding: 15px;
+    border-radius: 9px;
+    margin: 12px 0;
+    text-decoration: none;
+}
+
+.item:hover {
+    background: #eef7f7;
+}
+
+/* 页脚 */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 24px;
+}
+
+/* 手机屏幕适配 */
+
+@media (max-width: 650px) {
+    header {
+        padding: 0 16px;
+        height: 64px;
+    }
+
+    .tagline {
+        display: none;
+    }
+
+    .shell {
+        padding: 26px 16px 40px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .sidebar {
+        display: flex;
+        gap: 4px;
+        overflow: auto;
+    }
+
+    .sidebar a {
+        white-space: nowrap;
+    }
+
+    .hero {
+        padding: 22px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .search {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<!-- ==================== HTML：网站基础结构 ==================== -->
+
+<body>
+
+<header>
+    <div class="logo" aria-hidden="true">S</div>
+    <div class="brand">StudyHub</div>
+    <div class="tagline">个人课程学习中心</div>
+    <a class="home-link" href="#/">课程主页</a>
+</header>
+
+<main id="app" class="shell"></main>
+
+<footer>
+    StudyHub · Personal Learning Workspace
+</footer>
+
+<script>
+
+// ==================== JavaScript：课程数据库 ====================
+
+// 以后添加课程、文件和练习题，主要修改这里。
+
+const courses = [
+    {
+        id: "ics45c",
+        code: "ICS 45C",
+        name: "C++ Programming",
+        color: "#305c87",
+        files: [],
+        exercises: []
+    },
+    {
+        id: "math3d",
+        code: "MATH 3D",
+        name: "Differential Equations",
+        color: "#21766f",
+        files: [],
+        exercises: []
+    },
+    {
+        id: "phil4",
+        code: "PHIL 4",
+        name: "Introduction to Ethics",
+        color: "#66558e",
+        files: [],
+        exercises: []
+    },
+    {
+        id: "eecs31",
+        code: "EECS 31",
+        name: "Digital Logic Design",
+        color: "#926136",
+        files: [],
+        exercises: []
+    }
+];
+
+// 文件示例：
+// files: [
+//     {title: "Lecture 1", url: "files/lecture1.pdf"}
+// ]
+
+// 练习题示例：
+// exercises: [
+//     {title: "Practice 1", url: "exercises/practice1.html"}
+// ]
+
+
+// ==================== JavaScript：基础功能 ====================
+
+const app = document.getElementById("app");
+
+const esc = value => String(value).replace(
+    /[&<>"']/g,
+    c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c])
+);
+
+const courseURL = (id, tab = "overview") =>
+    "#/course/" + encodeURIComponent(id) + "/" + tab;
+
+
+// ==================== 生成课程卡片 ====================
+
+function courseCard(c) {
+    return `
+        <a class="course" href="${courseURL(c.id)}">
+
+            <div class="course-banner"
+                 style="background:${esc(c.color)}">
+
+                <strong>${esc(c.code)}</strong>
+                <span>COURSE</span>
+
+            </div>
+
+            <div class="course-content">
+
+                <h2>${esc(c.name)}</h2>
+
+                <div class="meta">
+                    <span>${c.files.length} 份文件</span>
+                    <span>${c.exercises.length} 道练习</span>
+                </div>
+
+            </div>
+
+            <div class="course-footer">
+                <span>进入课程</span>
+                <span aria-hidden="true">→</span>
+            </div>
+
+        </a>
+    `;
+}
+
+
+// ==================== 生成网站主页 ====================
+
+function home() {
+
+    document.title = "StudyHub | 我的课程";
+
+    app.innerHTML = `
+        <p class="eyebrow">MY WORKSPACE</p>
+
+        <h1>我的课程</h1>
+
+        <p class="muted intro">
+            选择一门课程，查看课程资料与练习。
+        </p>
+
+        <div class="section-head">
+
+            <h2>
+                课程列表
+                <span class="muted">(${courses.length})</span>
+            </h2>
+
+            <input
+                class="search"
+                id="search"
+                type="search"
+                aria-label="搜索课程"
+                placeholder="搜索课程名称或编号…"
+            >
+
+        </div>
+
+        <div class="grid" id="course-list"></div>
+    `;
+
+    const list = document.getElementById("course-list");
+    const search = document.getElementById("search");
+
+    // 搜索课程
+
+    function update() {
+
+        const q = search.value.trim().toLowerCase();
+
+        const filtered = courses.filter(c =>
+            (c.code + " " + c.name)
+                .toLowerCase()
+                .includes(q)
+        );
+
+        list.innerHTML = filtered.length
+            ? filtered.map(courseCard).join("")
+            : '<p class="muted">没有找到匹配的课程。</p>';
+    }
+
+    search.addEventListener("input", update);
+
+    update();
+}
+
+
+// ==================== 空白内容提示 ====================
+
+function empty(title, description, symbol) {
+
+    return `
+        <div class="empty">
+
+            <div class="empty-symbol" aria-hidden="true">
+                ${symbol}
+            </div>
+
+            <h3>${title}</h3>
+
+            <p class="muted">${description}</p>
+
+        </div>
+    `;
+}
+
+
+// ==================== 生成文件与练习题列表 ====================
+
+function items(data, kind) {
+
+    if (!data.length) {
+
+        if (kind === "files") {
+
+            return empty(
+                "暂无课程文件",
+                "以后可以在此展示 PDF、PPT、讲义和学习笔记。",
+                "▤"
+            );
+
+        } else {
+
+            return empty(
+                "暂无练习题",
+                "以后可以在此添加章节练习、测验和复习题。",
+                "✎"
+            );
+
+        }
+    }
+
+    return data.map(item => `
+        <a class="item" href="${esc(item.url)}">
+            ${esc(item.title)} →
+        </a>
+    `).join("");
+}
+
+
+// ==================== 生成课程详情页面 ====================
+
+function detail(c, tab) {
+
+    const tabs = {
+        overview: "课程概览",
+        files: "课程文件",
+        exercises: "练习题"
+    };
+
+    if (!Object.hasOwn(tabs, tab)) {
+        tab = "overview";
+    }
+
+    document.title = c.code + " | StudyHub";
+
+    let content;
+
+    // 课程概览页面
+
+    if (tab === "overview") {
+
+        content = `
+            <h2>课程概览</h2>
+
+            <p class="muted">
+                这是 ${esc(c.code)} 的学习空间。
+                从下方或侧边导航进入课程资料与练习。
+            </p>
+
+            <div class="quick">
+
+                <a href="${courseURL(c.id, "files")}">
+                    课程文件
+                    <small>${c.files.length} 份资料</small>
+                </a>
+
+                <a href="${courseURL(c.id, "exercises")}">
+                    练习题
+                    <small>${c.exercises.length} 道练习</small>
+                </a>
+
+            </div>
+        `;
+
+    } else {
+
+        // 文件页面或练习题页面
+
+        content = `
+            <h2>${tabs[tab]}</h2>
+            ${items(c[tab], tab)}
+        `;
+    }
+
+    // 生成左侧导航栏
+
+    const nav = Object.entries(tabs)
+        .map(([key, label]) => `
+            <a href="${courseURL(c.id, key)}"
+               ${key === tab
+                   ? 'class="active" aria-current="page"'
+                   : ''}>
+                ${label}
+            </a>
+        `).join("");
+
+    // 生成完整课程页面
+
+    app.innerHTML = `
+        <a class="back" href="#/">
+            ← 返回我的课程
+        </a>
+
+        <div class="hero"
+             style="background:${esc(c.color)}">
+
+            <h1>${esc(c.code)}</h1>
+            <p>${esc(c.name)}</p>
+
+        </div>
+
+        <div class="layout">
+
+            <nav class="sidebar" aria-label="课程导航">
+                ${nav}
+            </nav>
+
+            <section class="panel">
+                ${content}
+            </section>
+
+        </div>
+    `;
+}
+
+
+// ==================== 页面切换与路由 ====================
+
+function render() {
+
+    const parts = location.hash
+        .slice(1)
+        .split("/")
+        .filter(Boolean);
+
+    const course = parts[0] === "course"
+        ? courses.find(c =>
+            encodeURIComponent(c.id) === parts[1])
+        : null;
+
+    if (course) {
+
+        detail(course, parts[2] || "overview");
+
+    } else {
+
+        home();
+
+    }
+
+    window.scrollTo(0, 0);
+}
+
+
+// ==================== 启动网站 ====================
+
+window.addEventListener("hashchange", render);
+
+render();
+
+</script>
+
 </body>
 </html>
